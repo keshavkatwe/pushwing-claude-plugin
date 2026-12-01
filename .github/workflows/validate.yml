@@ -21,7 +21,7 @@ jobs:
           python3 - <<'PYTHON'
           from pathlib import Path
           import yaml
-          skills = {'setup', 'publish', 'schedule', 'status', 'report', 'brand-setup', 'new-post', 'continue-post', 'review-post'}
+          skills = {'channels', 'publish', 'schedule', 'status', 'post-performance', 'brand-kit', 'new-post', 'continue-post', 'review-post'}
           root = Path('skills')
           assert {p.name for p in root.iterdir() if p.is_dir()} == skills
           for name in skills:
