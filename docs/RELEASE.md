@@ -13,6 +13,8 @@ for administrators. Squash-merge the PR after review. No build step is needed.
 - Verify schedules show exact date, time, timezone, and asset expiry checks.
 - Verify unknown upload outcomes are inspected before retrying.
 - Test each intended Claude surface; record results before claiming support.
+## Official directory submission (separate from the GitHub beta)
+
 - Confirm privacy, retention, minors, and contact answers with the service owner before submitting.
 - Submit the hosted MCP server separately as an MCP connector if it has not already been submitted.
 - In https://claude.ai/directory/manage select Submit new > Plugin bundle; use keshavkatwe/pushwing-claude-plugin, root path, and main branch.
@@ -42,7 +44,7 @@ remain separate actions; record their evidence separately.
 Run package validation, `python3 -m unittest discover -s tests -v` and
 `python3 scripts/smoke_discovery.py --host claude` before release. CI runs these
 checks using a pinned client. The isolated native marketplace check must expose
-all 98 baseline tools with both 35- and 100-entry pages. It uses mock local
+all 99 baseline tools with both 35- and 100-entry pages. It uses mock local
 endpoints and no real credentials, models or publishing operations.
 
 Before claiming a marketplace fix, separately run the real-client catalog check
@@ -67,3 +69,10 @@ The publishing widget is the single media/caption/schedule preview. Its valid Ap
 ## 0.4.0 skill renames
 
 After updating the plugin, replace `/pushwing:setup` with `/pushwing:channels`, `/pushwing:brand-setup` with `/pushwing:brand-kit`, and `/pushwing:report` with `/pushwing:post-performance` in saved prompts. Earlier plugin versions use the original names.
+
+## Claude Code 0.4.1 GitHub beta
+
+1. Run strict validation on the marketplace and plugin manifests, the discovery unit tests, and the native Claude install check at both page sizes. Verify all nine skill names and the 99-tool MCP 0.16.0 baseline.
+2. Test the candidate from a fresh Claude Code profile. Once the reviewed version is on GitHub, follow the [GitHub installation steps](../README.md#claude-code-beta-quick-start) and check that the installed version is 0.4.1.
+3. Authenticate the bundled server via `/mcp`. Start with `/pushwing:channels`, record the actual client and server versions, and verify authenticated tool discovery. Exercise the Brand Kit and draft cases in the [test record](TESTING.md#claude-code-041-beta).
+4. Mark the Claude Code beta ready after the live cases pass. Desktop acceptance and official directory submission are separate milestones.
