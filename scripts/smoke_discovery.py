@@ -80,7 +80,13 @@ def claude_inventory(root, temporary, fixture, env):
     env.update({'CLAUDE_CONFIG_DIR': str(temporary/'claude-home'), 'ANTHROPIC_API_KEY': 'discovery-fixture-not-a-real-key', 'ANTHROPIC_BASE_URL': fixture.url, 'ENABLE_TOOL_SEARCH': 'false', 'DISABLE_AUTOUPDATER': '1', 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC': '1'})
     run(['claude', 'plugin', 'marketplace', 'add', str(package), '--json'], temporary, env)
     run(['claude', 'plugin', 'install', 'pushwing@pushwing-plugins'], temporary, env)
-    run(['claude', '--print', '--output-format', 'json', '--no-session-persistence', '--tools', 'Read', '--model', 'claude-sonnet-4-6', '--settings', '{"disableAllHooks":true}', 'This is a discovery-only fixture. Reply Discovery checked. Do not execute any tools.'], temporary, env)
+    session = run(['claude', '--print', '--verbose', '--output-format', 'stream-json', '--no-session-persistence', '--tools', 'Read', '--model', 'claude-sonnet-4-6', '--settings', '{"disableAllHooks":true}', 'This is a discovery-only fixture. Reply Discovery checked. Do not execute any tools.'], temporary, env)
+    events = [json.loads(line) for line in session.stdout.splitlines() if line.strip()]
+    startup = next(event for event in events if event.get('subtype') == 'init')
+    expected_skills = {'pushwing:' + path.parent.name for path in (root/'skills').glob('*/SKILL.md')}
+    loaded_skills = {name for name in startup.get('skills', []) if name.startswith('pushwing:')}
+    if loaded_skills != expected_skills:
+        raise RuntimeError(f'Installed skill mismatch: expected {sorted(expected_skills)}, got {sorted(loaded_skills)}')
     messages = [request['body'] for request in fixture.model_requests if request['path'].split('?')[0] == '/v1/messages']
     tools = [tool for tool in (messages[-1].get('tools', []) if messages else []) if tool.get('name', '').startswith('mcp__')]
     if not tools:

@@ -11,7 +11,7 @@
   <p>
     <a href="https://pushwing.com">Website</a> ·
     <a href="https://app.pushwing.com/connections">Connect accounts</a> ·
-    <a href="#quick-start">Quick start</a> ·
+    <a href="#claude-code-beta-quick-start">Quick start</a> ·
     <a href="https://github.com/keshavkatwe/pushwing-claude-plugin/issues">Get help</a>
   </p>
 </div>
@@ -29,9 +29,11 @@ Pushwing service.
 - **Track** uploads, processing, queued jobs and failures.
 - **Post performance** available views, likes, comments and other supported metrics.
 
-## Quick start
+## Claude Code beta quick start
 
-### 1. Install the plugin
+### 1. Install from GitHub
+
+The commands below install the default branch. For beta testing, confirm the installed version is **0.4.1** with `claude plugin list` before continuing.
 
 ```sh
 claude plugin marketplace add keshavkatwe/pushwing-claude-plugin
@@ -41,9 +43,7 @@ claude plugin install pushwing@pushwing-plugins
 No build step or local server is needed. The marketplace is `pushwing-plugins`;
 the plugin is `pushwing`.
 
-In Claude Code, open `/mcp` to authenticate the bundled server. For Claude
-desktop, add this repository through its plugin marketplace interface and install
-Pushwing. Test each intended surface before relying on local file uploads.
+In Claude Code, open `/mcp` to authenticate the bundled server. The 0.4.1 beta targets Claude Code. See the [test record](docs/TESTING.md#claude-code-041-beta) for the client version and verification status.
 
 ### 2. Connect your accounts
 
@@ -146,7 +146,7 @@ discovery; they do not establish that a desktop installation exposes every tool.
 
 The plugin package supplies nine workflows and declares the hosted MCP connection;
 the live service supplies the tools. Their versions are independent. The current
-MCP 0.15.0 catalog contains **98 tools**, including publishing preview, brand save, brand deletion
+MCP 0.16.0 baseline contains **99 tools**, including publishing preview, brand save, brand deletion, post renaming
 and 56 YouTube tools.
 
 An incomplete marketplace catalog was observed in Codex desktop: 33 tools were
